@@ -1,7 +1,15 @@
 
 import { Terminal, Trash2 } from "lucide-react";
 
-export default function OutputPanel() {
+interface OutputPanelProps{
+  output: string;
+  onClear: () => void;
+}
+
+export default function OutputPanel({
+  output,
+  onClear
+}: OutputPanelProps) {
   return (
     <div className="h-full min-h-0 overflow-hidden rounded-xl border border-gray-800">
 
@@ -17,6 +25,7 @@ export default function OutputPanel() {
 
         <button
           type="button"
+          onClick={onClear}
           className="flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white"
         >
           <Trash2 size={15} />
@@ -28,9 +37,9 @@ export default function OutputPanel() {
       {/* Console Output */}
       <div className="min-h-[140px] bg-[#080B16] p-4 font-mono text-sm">
 
-        <p className="text-gray-500">
-          Output will appear here...
-        </p>
+        <pre className="whitespace-pre-wrap break-words text-gray-300">
+          {output || "Output will appear here..."}
+        </pre>
 
         <div className="mt-3 flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-indigo-500" />
