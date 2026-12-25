@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react";
+import ts from "typescript";
 import CodeEditor from "@/components/editor/CodeEditor";
 import EditorHeader from "@/components/editor/EditorHeader";
 import OutputPanel from "@/components/editor/OutputPanel";
@@ -31,8 +32,17 @@ export default function Editor() {
           logs.push(args.map(String).join(" "));
         },
       };
+      let executableCode = code;
+      if (language === "typescript") {
+        executableCode = ts.transpile(
+          code,
+          {
+            target: ts.ScriptTarget.ES2020,
+          }
+        );
+      }
 
-      new Function("console", code)(customConsole);
+      new Function("console", executableCode)(customConsole);
 
       setOutput(logs.join("\n") || "Code executed successfully.");
     } catch(error){
